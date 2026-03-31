@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meu Github</title>
+    <link rel="stylesheet" href="main.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <img id="avatar" class="profile-avatar" src="https://via.placeholder.com/180x180" alt="Avatar do usuário">
+            <h1 id="name" class="profile-name">Carregando...</h1>
+            <h2 id="username" class="profile-username">@carregando</h2>
+            <ul class="numbers">
+                <li class="numbers-item">
+                    <h4>Repositórios</h4>
+                    <span id="repos">0</span>
+                </li>
+                <li class="numbers-item">
+                    <h4>Seguidores</h4>
+                    <span id="followers">0</span>
+                </li>
+                <li class="numbers-item">
+                    <h4>Seguindo</h4>
+                    <span id="following">0</span>
+                </li>
+            </ul>
+            <a id="profile-link" href="#" class="profile-link">Ver no Github</a>
+        </div>
+    </header>
+
+    <script>
+        (async function carregarPerfilGitHub() {
+            const usuario = 'MarcioJDev'; // altere aqui se quiser outro usuário
+
+            const avatarEl = document.getElementById('avatar');
+            const nameEl = document.getElementById('name');
+            const usernameEl = document.getElementById('username');
+            const reposEl = document.getElementById('repos');
+            const followersEl = document.getElementById('followers');
+            const followingEl = document.getElementById('following');
+            const linkEl = document.getElementById('profile-link');
+
+            try {
+                const resposta = await fetch(`https://api.github.com/users/${usuario}`);
+
+                if (!resposta.ok) {
+                    throw new Error('Não foi possível carregar os dados do GitHub.');
+                }
+
+                const dados = await resposta.json();
+
+                avatarEl.src = dados.avatar_url;
+                avatarEl.alt = `Avatar de ${dados.name || dados.login}`;
+
+                nameEl.textContent = dados.name || dados.login;
+                usernameEl.textContent = `@${dados.login}`;
+
+                reposEl.textContent = dados.public_repos;
+                followersEl.textContent = dados.followers;
+                followingEl.textContent = dados.following;
+
+                linkEl.href = dados.html_url;
+            } catch (erro) {
+                console.error(erro);
+                nameEl.textContent = 'Erro ao carregar dados';
+                usernameEl.textContent = '@indisponível';
+            }
+        })();
+    </script>
+</body>
+</html>
